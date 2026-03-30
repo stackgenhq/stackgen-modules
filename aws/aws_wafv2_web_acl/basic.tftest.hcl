@@ -30,4 +30,9 @@ run "test_defaults" {
     condition     = aws_wafv2_web_acl.this.scope == "REGIONAL"
     error_message = "Web ACL scope should be REGIONAL."
   }
+
+  assert {
+    condition     = output.web_acl_arn != null
+    error_message = "Web ACL ARN output should not be null."
+  }
 }

@@ -23,11 +23,26 @@ run "test_defaults" {
 
   assert {
     condition     = aws_guardduty_detector.this.enable == true
-    error_message = "GuardDuty detector should be enabled by default."
+    error_message = "GuardDuty detector should be enabled."
   }
 
   assert {
     condition     = aws_guardduty_detector.this.finding_publishing_frequency == "FIFTEEN_MINUTES"
-    error_message = "Finding publishing frequency should default to FIFTEEN_MINUTES."
+    error_message = "Finding publishing frequency should be FIFTEEN_MINUTES."
+  }
+
+  assert {
+    condition     = length(aws_guardduty_detector_feature.s3_protection) == 1
+    error_message = "S3 protection feature should be created when enabled."
+  }
+
+  assert {
+    condition     = length(aws_guardduty_detector_feature.ebs_protection) == 1
+    error_message = "EBS malware protection feature should be created when enabled."
+  }
+
+  assert {
+    condition     = output.guardduty_detector != null
+    error_message = "GuardDuty detector output should not be null."
   }
 }

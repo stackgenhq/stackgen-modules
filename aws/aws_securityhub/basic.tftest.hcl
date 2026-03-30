@@ -13,4 +13,14 @@ variables {
 
 run "test_defaults" {
   command = plan
+
+  assert {
+    condition     = output.securityhub_account != null
+    error_message = "Security Hub account output should not be null."
+  }
+
+  assert {
+    condition     = output.finding_aggregator != null
+    error_message = "Finding aggregator output should not be null."
+  }
 }
